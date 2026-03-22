@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
@@ -34,7 +35,7 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 .ldot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.4s ease-in-out infinite;}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(13,255,176,.5)}50%{box-shadow:0 0 0 5px rgba(13,255,176,0)}}
 .pill span{font-size:10px;color:var(--green);letter-spacing:2px;font-family:var(--mono);}
-.err{display:none;background:rgba(255,64,96,.1);border:1px solid rgba(255,64,96,.3);padding:12px 14px;margin-bottom:8px;font-size:11px;color:var(--red);font-family:var(--mono);line-height:1.6;border-radius:2px;}
+.err{display:none;background:rgba(255,64,96,.1);border:1px solid rgba(255,64,96,.3);padding:12px 14px;margin-bottom:8px;font-size:11px;color:var(--red);font-family:var(--mono);line-height:1.6;}
 .err.on{display:block;}
 .pcard{background:var(--card);border:1px solid var(--border);padding:18px;margin-bottom:8px;}
 .plbl{font-size:10px;color:var(--muted);letter-spacing:3px;margin-bottom:6px;}
@@ -79,54 +80,86 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 .tl{font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:3px;}
 .tv{font-family:var(--mono);font-size:14px;font-weight:600;}
 .tc.tp .tv{color:var(--green);}.tc.sl .tv{color:var(--red);}.tc.rr .tv{color:var(--blue);}
-.aicard{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--purple);padding:14px 16px;margin-bottom:8px;}
+
+/* ── MACRO/MICRO CARD ── */
+.macro-card{background:var(–card);border:1px solid var(–border);border-left:3px solid var(–orange);padding:16px;margin-bottom:8px;}
+.macro-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.macro-title{display:flex;align-items:center;gap:8px;}
+.macro-lbl{font-size:10px;color:var(–orange);letter-spacing:3px;font-weight:700;}
+.macro-refresh{background:rgba(251,146,60,.15);border:1px solid rgba(251,146,60,.3);color:var(–orange);font-size:10px;font-family:var(–mono);padding:4px 10px;cursor:pointer;letter-spacing:1px;}
+.macro-refresh:active{opacity:.7;}
+
+/* Verdict global */
+.macro-verdict{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;margin-bottom:12px;border:1px solid var(–border);}
+.mv-label{font-size:10px;color:var(–muted);letter-spacing:2px;}
+.mv-badge{font-family:var(–mono);font-size:14px;font-weight:600;padding:4px 12px;letter-spacing:2px;}
+.mv-badge.bull{background:rgba(13,255,176,.12);color:var(–green);border:1px solid rgba(13,255,176,.25);}
+.mv-badge.bear{background:rgba(255,64,96,.12);color:var(–red);border:1px solid rgba(255,64,96,.25);}
+.mv-badge.neut{background:rgba(245,200,66,.08);color:var(–gold);border:1px solid rgba(245,200,66,.15);}
+
+/* Facteurs */
+.factors-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
+.factor{padding:10px 12px;border:1px solid var(–border);background:rgba(255,255,255,.02);}
+.f-icon{font-size:18px;margin-bottom:4px;}
+.f-name{font-size:9px;color:var(–muted);letter-spacing:2px;margin-bottom:3px;}
+.f-val{font-family:var(–mono);font-size:13px;font-weight:600;margin-bottom:2px;}
+.f-impact{font-size:9px;font-weight:700;letter-spacing:1px;}
+.f-impact.bull{color:var(–green);}.f-impact.bear{color:var(–red);}.f-impact.neut{color:var(–gold);}
+
+/* Analyse text */
+.macro-analysis{font-size:12px;line-height:1.7;color:var(–text);padding:12px;background:rgba(255,255,255,.02);border:1px solid var(–border);}
+.macro-analysis.loading{color:var(–muted);font-family:var(–mono);font-size:11px;}
+.macro-thinking{display:flex;align-items:center;gap:6px;font-size:11px;color:var(–muted);font-family:var(–mono);}
+.mdots span{animation:db 1.2s ease infinite;}
+.mdots span:nth-child(2){animation-delay:.2s;}.mdots span:nth-child(3){animation-delay:.4s;}
+@keyframes db{0%,100%{opacity:.2}50%{opacity:1}}
+.macro-time{font-size:9px;color:var(–muted);font-family:var(–mono);margin-top:8px;text-align:right;}
+
+/* ── REST ── */
+.aicard{background:var(–card);border:1px solid var(–border);border-left:3px solid var(–purple);padding:14px 16px;margin-bottom:8px;}
 .aihdr{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
-.ailbl{font-size:10px;color:var(--purple);letter-spacing:3px;font-weight:700;}
-.aithink{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-family:var(--mono);}
+.ailbl{font-size:10px;color:var(–purple);letter-spacing:3px;font-weight:700;}
+.aithink{display:flex;align-items:center;gap:6px;font-size:11px;color:var(–muted);font-family:var(–mono);}
 .aidots span{animation:db 1.2s ease infinite;}
 .aidots span:nth-child(2){animation-delay:.2s;}.aidots span:nth-child(3){animation-delay:.4s;}
-@keyframes db{0%,100%{opacity:.2}50%{opacity:1}}
-.aitxt{font-size:13px;line-height:1.7;color:var(--text);display:none;}
+.aitxt{font-size:13px;line-height:1.7;color:var(–text);display:none;}
 .aitxt.on{display:block;animation:fi .5s ease;}
 @keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.cd{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);padding:10px 14px;margin-bottom:8px;}
-.cdlbl{font-size:10px;color:var(--muted);letter-spacing:2px;white-space:nowrap;}
-.cdbar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
-.cdfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s linear;}
-.cdnum{font-family:var(--mono);font-size:13px;color:var(--gold);white-space:nowrap;}
-.sec{font-size:10px;color:var(--muted);letter-spacing:3px;margin-bottom:7px;padding-left:2px;font-weight:700;}
-.stable{background:var(--card);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;}
+.cd{display:flex;align-items:center;gap:10px;background:var(–card);border:1px solid var(–border);padding:10px 14px;margin-bottom:8px;}
+.cdlbl{font-size:10px;color:var(–muted);letter-spacing:2px;white-space:nowrap;}
+.cdbar{flex:1;height:3px;background:var(–border);border-radius:2px;overflow:hidden;}
+.cdfill{height:100%;background:linear-gradient(90deg,var(–gold),var(–gold2));transition:width 1s linear;}
+.cdnum{font-family:var(–mono);font-size:13px;color:var(–gold);white-space:nowrap;}
+.sec{font-size:10px;color:var(–muted);letter-spacing:3px;margin-bottom:7px;padding-left:2px;font-weight:700;}
+.stable{background:var(–card);border:1px solid var(–border);padding:12px 14px;margin-bottom:8px;}
 .sr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(30,47,69,.8);}
 .sr:last-child{border-bottom:none;}
-.srn{font-size:10px;color:var(--muted);flex:1;letter-spacing:1px;}
-.srb{flex:2;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.srn{font-size:10px;color:var(–muted);flex:1;letter-spacing:1px;}
+.srb{flex:2;height:4px;background:var(–border);border-radius:2px;overflow:hidden;}
 .srbf{height:100%;border-radius:2px;transition:width .6s;}
-.srbf.bull{background:var(--green);}.srbf.bear{background:var(--red);}.srbf.neut{background:var(--gold);}
-.srs{font-size:10px;font-family:var(--mono);font-weight:600;width:52px;text-align:right;}
-.srs.bull{color:var(--green);}.srs.bear{color:var(--red);}.srs.neut{color:var(--gold);}
+.srbf.bull{background:var(–green);}.srbf.bear{background:var(–red);}.srbf.neut{background:var(–gold);}
+.srs{font-size:10px;font-family:var(–mono);font-weight:600;width:52px;text-align:right;}
+.srs.bull{color:var(–green);}.srs.bear{color:var(–red);}.srs.neut{color:var(–gold);}
 .igrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
-.ic{background:var(--card);border:1px solid var(--border);padding:12px;}
+.ic{background:var(–card);border:1px solid var(–border);padding:12px;}
 .ic.wide{grid-column:1/-1;}
-.icn{font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:4px;}
-.icv{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--text);margin-bottom:3px;}
-.ice{font-size:9px;color:var(--muted);line-height:1.4;margin-bottom:5px;}
+.icn{font-size:9px;color:var(–muted);letter-spacing:2px;margin-bottom:4px;}
+.icv{font-family:var(–mono);font-size:18px;font-weight:600;color:var(–text);margin-bottom:3px;}
+.ice{font-size:9px;color:var(–muted);line-height:1.4;margin-bottom:5px;}
 .icvd{font-size:10px;font-weight:700;letter-spacing:1px;}
-.icvd.bull{color:var(--green);}.icvd.bear{color:var(--red);}.icvd.neut{color:var(--gold);}
-.icbar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:5px;}
+.icvd.bull{color:var(–green);}.icvd.bear{color:var(–red);}.icvd.neut{color:var(–gold);}
+.icbar{height:3px;background:var(–border);border-radius:2px;overflow:hidden;margin-top:5px;}
 .icbf{height:100%;border-radius:2px;transition:width .7s;}
 .hlist{display:flex;flex-direction:column;gap:5px;margin-bottom:8px;}
-.hi{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:8px 12px;font-family:var(--mono);font-size:11px;}
+.hi{display:flex;align-items:center;gap:8px;background:var(–card);border:1px solid var(–border);padding:8px 12px;font-family:var(–mono);font-size:11px;}
 .hb{padding:2px 8px;font-size:10px;font-weight:600;letter-spacing:1px;}
-.hb.BUY{background:rgba(13,255,176,.12);color:var(--green);border:1px solid rgba(13,255,176,.25);}
-.hb.SELL{background:rgba(255,64,96,.12);color:var(--red);border:1px solid rgba(255,64,96,.25);}
-.hb.NEUTRE{background:rgba(245,200,66,.08);color:var(--gold);border:1px solid rgba(245,200,66,.15);}
-.hp{color:var(--text);flex:1;}.hc{color:var(--muted);font-size:10px;}.ht{color:var(--muted);font-size:10px;}
-.install{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--blue);padding:14px 16px;margin-bottom:8px;}
-.ititle{font-size:10px;color:var(--blue);letter-spacing:3px;font-weight:700;margin-bottom:10px;}
-.istep{font-size:12px;color:var(--text);line-height:1.7;margin-bottom:4px;}
-.istep strong{color:var(--gold);}
-.disc{text-align:center;font-size:9px;color:var(--muted);letter-spacing:1px;padding:12px;border-top:1px solid var(--border);margin-top:4px;line-height:1.6;}
+.hb.BUY{background:rgba(13,255,176,.12);color:var(–green);border:1px solid rgba(13,255,176,.25);}
+.hb.SELL{background:rgba(255,64,96,.12);color:var(–red);border:1px solid rgba(255,64,96,.25);}
+.hb.NEUTRE{background:rgba(245,200,66,.08);color:var(–gold);border:1px solid rgba(245,200,66,.15);}
+.hp{color:var(–text);flex:1;}.hc{color:var(–muted);font-size:10px;}.ht{color:var(–muted);font-size:10px;}
+.disc{text-align:center;font-size:9px;color:var(–muted);letter-spacing:1px;padding:12px;border-top:1px solid var(–border);margin-top:4px;line-height:1.6;}
 </style>
+
 </head>
 <body>
 <div id="loader">
@@ -140,6 +173,9 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
     <div class="pill"><div class="ldot"></div><span>LIVE</span></div>
   </div>
   <div class="err" id="errBox"></div>
+
+  <!-- PRICE -->
+
   <div class="pcard">
     <div class="plbl">PRIX XAU/USD EN DIRECT</div>
     <div class="pmain" id="pmain">——.——</div>
@@ -149,6 +185,9 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
       <div class="psrc">📡 Twelve Data</div>
     </div>
   </div>
+
+  <!-- SIGNAL -->
+
   <div class="scard NEUTRE" id="scard">
     <div class="stop">
       <div class="slbl">SIGNAL · 11 INDICATEURS</div>
@@ -164,59 +203,91 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
       <div class="tc rr"><div class="tl">⚖️ RATIO R/R</div><div class="tv" id="rrv">—</div></div>
     </div>
   </div>
+
+  <!-- MACRO / MICRO -->
+
+  <div class="macro-card">
+    <div class="macro-hdr">
+      <div class="macro-title">
+        <span style="font-size:16px">🌍</span>
+        <div class="macro-lbl">ANALYSE MACRO &amp; MICRO</div>
+      </div>
+      <button class="macro-refresh" onclick="runMacro()">↻ REFRESH</button>
+    </div>
+
+```
+<!-- Verdict global -->
+<div class="macro-verdict">
+  <div class="mv-label">IMPACT SUR L'OR</div>
+  <div class="mv-badge neut" id="macroVerdict">ANALYSE EN COURS...</div>
+</div>
+
+<!-- Facteurs -->
+<div class="factors-grid" id="factorsGrid">
+  <div class="factor"><div class="f-icon">💵</div><div class="f-name">DOLLAR (DXY)</div><div class="f-val" id="fDxy">—</div><div class="f-impact neut" id="fDxyImpact">CHARGEMENT</div></div>
+  <div class="factor"><div class="f-icon">📈</div><div class="f-name">TAUX FED</div><div class="f-val" id="fFed">—</div><div class="f-impact neut" id="fFedImpact">CHARGEMENT</div></div>
+  <div class="factor"><div class="f-icon">🔥</div><div class="f-name">INFLATION (CPI)</div><div class="f-val" id="fCpi">—</div><div class="f-impact neut" id="fCpiImpact">CHARGEMENT</div></div>
+  <div class="factor"><div class="f-icon">⚔️</div><div class="f-name">GÉOPOLITIQUE</div><div class="f-val" id="fGeo">—</div><div class="f-impact neut" id="fGeoImpact">CHARGEMENT</div></div>
+  <div class="factor"><div class="f-icon">🏦</div><div class="f-name">BANQUES CENTRALES</div><div class="f-val" id="fCb">—</div><div class="f-impact neut" id="fCbImpact">CHARGEMENT</div></div>
+  <div class="factor"><div class="f-icon">📰</div><div class="f-name">SENTIMENT MARCHÉ</div><div class="f-val" id="fSent">—</div><div class="f-impact neut" id="fSentImpact">CHARGEMENT</div></div>
+</div>
+
+<!-- Analyse textuelle -->
+<div class="macro-analysis loading" id="macroText">
+  <div class="macro-thinking"><span>Analyse macro en cours</span><div class="mdots"><span>.</span><span>.</span><span>.</span></div></div>
+</div>
+<div class="macro-time" id="macroTime"></div>
+```
+
+  </div>
+
+  <!-- AI TECHNIQUE -->
+
   <div class="aicard">
-    <div class="aihdr"><span>🤖</span><div class="ailbl">ANALYSE CLAUDE AI</div></div>
+    <div class="aihdr"><span>🤖</span><div class="ailbl">ANALYSE TECHNIQUE AI</div></div>
     <div class="aithink" id="aithink"><span>Analyse en cours</span><div class="aidots"><span>.</span><span>.</span><span>.</span></div></div>
     <div class="aitxt" id="aitxt"></div>
   </div>
+
+  <!-- COUNTDOWN -->
+
   <div class="cd">
     <div class="cdlbl">PROCHAIN SCAN</div>
     <div class="cdbar"><div class="cdfill" id="cdfill" style="width:100%"></div></div>
     <div class="cdnum" id="cdnum">5:00</div>
   </div>
+
   <div class="sec">TABLEAU DE BORD</div>
   <div class="stable" id="stable"><div style="text-align:center;padding:10px;font-size:11px;color:var(--muted)">Chargement...</div></div>
+
   <div class="sec" style="margin-top:8px">INDICATEURS DÉTAILLÉS</div>
   <div class="igrid" id="igrid"></div>
+
   <div class="sec">HISTORIQUE</div>
   <div class="hlist" id="hlist"><div style="text-align:center;padding:12px;font-size:11px;color:var(--muted)">Attente...</div></div>
-  <div class="install">
-    <div class="ititle">📱 AJOUTER À L'ÉCRAN D'ACCUEIL</div>
-    <div class="istep">1. Ouvre ce site dans <strong>Safari</strong></div>
-    <div class="istep">2. Appuie sur <strong>Partager</strong> (carré avec ↑)</div>
-    <div class="istep">3. Puis <strong>"Sur l'écran d'accueil"</strong></div>
-    <div class="istep">4. Tu as une vraie icône d'app ✅</div>
-  </div>
+
   <div class="disc">⚠ Signaux indicatifs · Trading risqué · Toujours utiliser un stop loss<br>Données : Twelve Data · Analyse : Claude AI · Pas un conseil en investissement</div>
 </div>
+
 <script>
 const APIKEY='9c475374e2044b458a85471a7da93ab1';
 const SYM='XAU/USD';
 let closes=[],highs=[],lows=[],prevP=null,hist=[],cdSec=300,cdT=null,busy=false;
+
+// ── API FETCH ──
 async function apiFetch(endpoint){
   const base='https://api.twelvedata.com';
   const urls=[`${base}/${endpoint}`,`https://corsproxy.io/?${encodeURIComponent(`${base}/${endpoint}`)}`,`https://api.allorigins.win/raw?url=${encodeURIComponent(`${base}/${endpoint}`)}`];
   for(const url of urls){
-    try{
-      const r=await fetch(url,{signal:AbortSignal.timeout(8000)});
-      if(!r.ok)continue;
-      const d=await r.json();
-      if(d.status==='error')throw new Error(d.message);
-      return d;
-    }catch(e){if(e.message&&e.message.includes('Invalid'))throw e;continue;}
+    try{const r=await fetch(url,{signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const d=await r.json();if(d.status==='error')throw new Error(d.message);return d;}
+    catch(e){if(e.message&&e.message.includes('Invalid'))throw e;continue;}
   }
-  throw new Error('Tous les serveurs sont inaccessibles. Vérifiez votre connexion internet.');
+  throw new Error('Connexion impossible. Vérifiez votre internet.');
 }
-async function loadQuote(){
-  const d=await apiFetch(`quote?symbol=${encodeURIComponent(SYM)}&apikey=${APIKEY}`);
-  return{price:+d.close,open:+d.open,high:+d.high,low:+d.low,change:+d.change,pct:+d.percent_change};
-}
-async function loadHistory(){
-  setLoaderStep('Chargement de 200 bougies H1...');
-  const d=await apiFetch(`time_series?symbol=${encodeURIComponent(SYM)}&interval=1h&outputsize=200&apikey=${APIKEY}`);
-  const bars=(d.values||[]).reverse();
-  closes=bars.map(b=>+b.close);highs=bars.map(b=>+b.high);lows=bars.map(b=>+b.low);
-}
+async function loadQuote(){const d=await apiFetch(`quote?symbol=${encodeURIComponent(SYM)}&apikey=${APIKEY}`);return{price:+d.close,open:+d.open,high:+d.high,low:+d.low,change:+d.change,pct:+d.percent_change};}
+async function loadHistory(){setLoaderStep('Chargement historique H1...');const d=await apiFetch(`time_series?symbol=${encodeURIComponent(SYM)}&interval=1h&outputsize=200&apikey=${APIKEY}`);const bars=(d.values||[]).reverse();closes=bars.map(b=>+b.close);highs=bars.map(b=>+b.high);lows=bars.map(b=>+b.low);}
+
+// ── MATH ──
 const lastN=(a,n)=>a.slice(-Math.min(a.length,n));
 const avg=(a)=>a.reduce((s,v)=>s+v,0)/a.length;
 function ema(a,n){if(!a.length)return 0;const k=2/(n+1);let e=a[0];for(let i=1;i<a.length;i++)e=a[i]*k+e*(1-k);return +e.toFixed(2);}
@@ -231,6 +302,8 @@ function wr(cl,hi,lo,n=14){const h=Math.max(...lastN(hi,n)),l=Math.min(...lastN(
 function mom(a,n=10){return a.length<n+1?0:+(a[a.length-1]-a[a.length-1-n]).toFixed(2);}
 function psar(cl,hi,lo){if(cl.length<10)return cl[cl.length-1];const up=cl[cl.length-1]>cl[cl.length-5];return up?+Math.min(...lastN(lo,5)).toFixed(2):+Math.max(...lastN(hi,5)).toFixed(2);}
 function supres(cl){const sl=[...lastN(cl,60)].sort((a,b)=>a-b);return{sup:+sl[Math.floor(sl.length*.1)].toFixed(2),res:+sl[Math.floor(sl.length*.9)].toFixed(2)};}
+
+// ── SIGNAL ──
 function signal(price,ind){
   const S=[];const p=(n,d,w,l,s)=>S.push({name:n,dir:d,w,label:l,s});
   if(ind.rsi<28)p('RSI','bull',3,'RSI survente extrême ▲','RSI<28');else if(ind.rsi<40)p('RSI','bull',2,'RSI survente ▲','RSI<40');else if(ind.rsi>72)p('RSI','bear',3,'RSI surachat extrême ▼','RSI>72');else if(ind.rsi>60)p('RSI','bear',2,'RSI surachat ▼','RSI>60');else p('RSI','neut',1,'RSI neutre','RSI~');
@@ -257,6 +330,88 @@ function signal(price,ind){
   const reasons=S.filter(s=>s.dir===dir).slice(0,5).map(s=>({label:s.label,dir:s.dir}));
   return{sig,conf,tp,sl,rr,signals:S,bW,rW,reasons};
 }
+
+// ── MACRO/MICRO ANALYSIS via Claude AI ──
+async function runMacro(){
+  // Reset UI
+  document.getElementById('macroVerdict').textContent='ANALYSE EN COURS...';
+  document.getElementById('macroVerdict').className='mv-badge neut';
+  document.getElementById('macroText').innerHTML='<div class="macro-thinking"><span>Analyse macro en cours</span><div class="mdots"><span>.</span><span>.</span><span>.</span></div></div>';
+  document.getElementById('macroTime').textContent='';
+
+  // Reset factors
+  ['Dxy','Fed','Cpi','Geo','Cb','Sent'].forEach(k=>{
+    document.getElementById('f'+k).textContent='...';
+    document.getElementById('f'+k+'Impact').textContent='ANALYSE';
+    document.getElementById('f'+k+'Impact').className='f-impact neut';
+  });
+
+  const today = new Date().toLocaleDateString('fr-FR');
+  const prompt = `Tu es un analyste financier expert en or (XAU/USD). Nous sommes le ${today}.
+
+Analyse les facteurs macro et micro qui impactent le cours de l'or AUJOURD'HUI. Réponds UNIQUEMENT en JSON valide, sans markdown, sans explication avant ou après :
+
+{
+  "verdict": "HAUSSIER" ou "BAISSIER" ou "NEUTRE",
+  "dxy": {"valeur": "valeur approximative du DXY", "impact": "HAUSSIER" ou "BAISSIER" ou "NEUTRE", "note": "1 phrase"},
+  "fed": {"valeur": "taux actuel Fed", "impact": "HAUSSIER" ou "BAISSIER" ou "NEUTRE", "note": "1 phrase"},
+  "cpi": {"valeur": "dernière inflation USA", "impact": "HAUSSIER" ou "BAISSIER" ou "NEUTRE", "note": "1 phrase"},
+  "geo": {"valeur": "niveau tension", "impact": "HAUSSIER" ou "BAISSIER" ou "NEUTRE", "note": "1 phrase"},
+  "cb": {"valeur": "achat/vente banques centrales", "impact": "HAUSSIER" ou "BAISSIER" ou "NEUTRE", "note": "1 phrase"},
+  "sentiment": {"valeur": "Haussier/Baissier/Neutre", "impact": "HAUSSIER" ou "BAISSIER" ou "NEUTRE", "note": "1 phrase"},
+  "analyse": "Analyse complète en 4-5 phrases simples pour un trader débutant : contexte macro actuel, principaux catalyseurs pour l'or, risques à surveiller, et conclusion sur la direction probable. En français."
+}`;
+
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const d=await r.json();
+    const txt=d.content?.map(b=>b.text||'').join('')||'{}';
+
+    // Parse JSON
+    const clean=txt.replace(/```json|```/g,'').trim();
+    const data=JSON.parse(clean);
+
+    // Verdict global
+    const vMap={'HAUSSIER':'bull','BAISSIER':'bear','NEUTRE':'neut'};
+    const vEmoji={'HAUSSIER':'📈 HAUSSIER POUR L\'OR','BAISSIER':'📉 BAISSIER POUR L\'OR','NEUTRE':'⚖️ NEUTRE POUR L\'OR'};
+    const vEl=document.getElementById('macroVerdict');
+    vEl.textContent=vEmoji[data.verdict]||data.verdict;
+    vEl.className='mv-badge '+(vMap[data.verdict]||'neut');
+
+    // Facteurs
+    const setF=(key,elKey,val,impact,note)=>{
+      document.getElementById('f'+elKey).textContent=val;
+      document.getElementById('f'+elKey).title=note;
+      const iEl=document.getElementById('f'+elKey+'Impact');
+      const iMap={'HAUSSIER':'▲ FAVORABLE','BAISSIER':'▼ DÉFAVORABLE','NEUTRE':'◆ NEUTRE'};
+      iEl.textContent=iMap[impact]||impact;
+      iEl.className='f-impact '+(vMap[impact]||'neut');
+    };
+
+    if(data.dxy)    setF('dxy','Dxy',data.dxy.valeur,data.dxy.impact,data.dxy.note);
+    if(data.fed)    setF('fed','Fed',data.fed.valeur,data.fed.impact,data.fed.note);
+    if(data.cpi)    setF('cpi','Cpi',data.cpi.valeur,data.cpi.impact,data.cpi.note);
+    if(data.geo)    setF('geo','Geo',data.geo.valeur,data.geo.impact,data.geo.note);
+    if(data.cb)     setF('cb','Cb',data.cb.valeur,data.cb.impact,data.cb.note);
+    if(data.sentiment) setF('sent','Sent',data.sentiment.valeur,data.sentiment.impact,data.sentiment.note);
+
+    // Analyse text
+    document.getElementById('macroText').textContent=data.analyse||'Analyse indisponible.';
+    document.getElementById('macroText').className='macro-analysis';
+    document.getElementById('macroTime').textContent='Mis à jour : '+new Date().toLocaleTimeString('fr-FR');
+
+  }catch(e){
+    console.error(e);
+    document.getElementById('macroVerdict').textContent='⚠ ERREUR';
+    document.getElementById('macroText').textContent='Analyse macro indisponible. Vérifiez votre connexion.';
+    document.getElementById('macroText').className='macro-analysis';
+  }
+}
+
+// ── AI TECHNIQUE ──
 async function getAI(price,res,ind){
   document.getElementById('aithink').style.display='flex';
   document.getElementById('aitxt').classList.remove('on');
@@ -268,11 +423,18 @@ async function getAI(price,res,ind){
     document.getElementById('aithink').style.display='none';
     document.getElementById('aitxt').textContent=txt;
     document.getElementById('aitxt').classList.add('on');
-  }catch(e){document.getElementById('aithink').style.display='none';document.getElementById('aitxt').textContent='Analyse IA indisponible.';document.getElementById('aitxt').classList.add('on');}
+  }catch(e){
+    document.getElementById('aithink').style.display='none';
+    document.getElementById('aitxt').textContent='Analyse technique IA indisponible.';
+    document.getElementById('aitxt').classList.add('on');
+  }
 }
+
+// ── UI ──
 function showErr(m){const b=document.getElementById('errBox');b.textContent='⚠ '+m;b.classList.add('on');}
 function hideErr(){document.getElementById('errBox').classList.remove('on');}
 function setLoaderStep(t){const e=document.getElementById('loaderStep');if(e)e.textContent=t;}
+
 function updateUI(price,chg,pct,res,ind){
   hideErr();const{sig,conf,tp,sl,rr,signals,reasons}=res;
   const pm=document.getElementById('pmain');pm.textContent=price.toFixed(2);pm.className='pmain '+(chg>=0?'up':'dn');
@@ -301,20 +463,23 @@ function updateUI(price,chg,pct,res,ind){
     {n:'ATR · Volatilité',v:ind.atr.toFixed(2),e:`±${ind.atr.toFixed(2)}$/oz. ${ind.atr>25?'Très volatil.':'Normal.'}`,d:'neut',vt:ind.atr>25?'⚡ HAUTE VOLATILITÉ':'◆ NORMALE',b:Math.min(100,ind.atr*2.5),bc:'var(--orange)'},
     {n:'Bollinger Bands',v:`${ind.bb.lower}/${ind.bb.upper}`,e:price>ind.bb.upper?'Hors bande haute.':price<ind.bb.lower?'Hors bande basse.':'Dans les bandes.',d:price<ind.bb.lower?'bull':price>ind.bb.upper?'bear':'neut',vt:price<ind.bb.lower?'▲ SOUS BANDE':price>ind.bb.upper?'▼ SUR BANDE':'◆ DANS LES BANDES',b:price<ind.bb.lower?15:price>ind.bb.upper?88:50,bc:price<ind.bb.lower?'var(--green)':price>ind.bb.upper?'var(--red)':'var(--gold)'},
     {n:'Parabolic SAR',v:ind.psar.toFixed(2),e:price>ind.psar?'Tendance haussière.':'Tendance baissière.',d:price>ind.psar?'bull':'bear',vt:price>ind.psar?'▲ TENDANCE ↑':'▼ TENDANCE ↓',b:50,bc:price>ind.psar?'var(--green)':'var(--red)'},
-    {n:'EMA 20/50/200',v:`${ind.e20}/${ind.e50}/${ind.e200}`,wide:true,e:ind.e20>ind.e50&&ind.e50>ind.e200?'3 EMAs haussières → tendance forte.':ind.e20<ind.e50&&ind.e50<ind.e200?'3 EMAs baissières → tendance forte.':'EMAs mixtes → incertain.',d:ind.e20>ind.e50?'bull':'bear',vt:ind.e20>ind.e50&&ind.e50>ind.e200?'▲ TENDANCE FORTE ↑':ind.e20<ind.e50&&ind.e50<ind.e200?'▼ TENDANCE FORTE ↓':'◆ MIXTE',b:50,bc:'var(--blue)'},
-    {n:'Support / Résistance',v:`${ind.res.sup} / ${ind.res.res}`,wide:true,e:`Support:${ind.res.sup} Résistance:${ind.res.res} — ${(((price-ind.res.sup)/price)*100).toFixed(2)}% au-dessus du support.`,d:(price-ind.res.sup)<(ind.res.res-price)*.3?'bull':(ind.res.res-price)<(price-ind.res.sup)*.3?'bear':'neut',vt:(price-ind.res.sup)<(ind.res.res-price)*.3?'▲ PROCHE SUPPORT':(ind.res.res-price)<(price-ind.res.sup)*.3?'▼ PROCHE RÉSISTANCE':'◆ ZONE MÉDIANE',b:Math.min(100,((price-ind.res.sup)/(ind.res.res-ind.res.sup))*100),bc:'var(--purple)'},
+    {n:'EMA 20/50/200',v:`${ind.e20}/${ind.e50}/${ind.e200}`,wide:true,e:ind.e20>ind.e50&&ind.e50>ind.e200?'3 EMAs haussières.':ind.e20<ind.e50&&ind.e50<ind.e200?'3 EMAs baissières.':'EMAs mixtes.',d:ind.e20>ind.e50?'bull':'bear',vt:ind.e20>ind.e50&&ind.e50>ind.e200?'▲ TENDANCE FORTE ↑':ind.e20<ind.e50&&ind.e50<ind.e200?'▼ TENDANCE FORTE ↓':'◆ MIXTE',b:50,bc:'var(--blue)'},
+    {n:'Support / Résistance',v:`${ind.res.sup} / ${ind.res.res}`,wide:true,e:`Support:${ind.res.sup} | Résistance:${ind.res.res} | Distance support: ${(((price-ind.res.sup)/price)*100).toFixed(2)}%`,d:(price-ind.res.sup)<(ind.res.res-price)*.3?'bull':(ind.res.res-price)<(price-ind.res.sup)*.3?'bear':'neut',vt:(price-ind.res.sup)<(ind.res.res-price)*.3?'▲ PROCHE SUPPORT':(ind.res.res-price)<(price-ind.res.sup)*.3?'▼ PROCHE RÉSISTANCE':'◆ ZONE MÉDIANE',b:Math.min(100,((price-ind.res.sup)/(ind.res.res-ind.res.sup))*100),bc:'var(--purple)'},
   ];
   document.getElementById('igrid').innerHTML=cards.map(c=>`<div class="ic${c.wide?' wide':''}"><div class="icn">${c.n}</div><div class="icv">${c.v}</div><div class="ice">${c.e}</div><div class="icvd ${c.d}">${c.vt}</div><div class="icbar"><div class="icbf" style="width:${c.b}%;background:${c.bc}"></div></div></div>`).join('');
 }
+
 function pushHist(sig,price,conf){
   const t=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   hist.unshift({sig,price,conf,t});if(hist.length>8)hist.pop();
   document.getElementById('hlist').innerHTML=hist.map(h=>`<div class="hi"><div class="hb ${h.sig}">${h.sig}</div><div class="hp">${h.price.toFixed(2)}</div><div class="hc">${h.conf}%</div><div class="ht">${h.t}</div></div>`).join('');
 }
+
+// ── MAIN LOOP ──
 async function run(){
   if(busy)return;busy=true;
   try{
-    setLoaderStep('Récupération du prix actuel...');
+    setLoaderStep('Récupération du prix...');
     const q=await loadQuote();
     closes.push(q.price);highs.push(q.high);lows.push(q.low);
     if(closes.length>300){closes.shift();highs.shift();lows.shift();}
@@ -327,16 +492,27 @@ async function run(){
   }catch(e){console.error(e);showErr(e.message||'Erreur de connexion.');}
   busy=false;
 }
+
 function startCd(){
   cdSec=300;if(cdT)clearInterval(cdT);
   cdT=setInterval(()=>{cdSec--;document.getElementById('cdfill').style.width=(cdSec/300*100)+'%';const m=Math.floor(cdSec/60),s=cdSec%60;document.getElementById('cdnum').textContent=`${m}:${s.toString().padStart(2,'0')}`;if(cdSec<=0){run();startCd();}},1000);
 }
+
 async function boot(){
-  try{document.getElementById('loaderTxt').textContent='CHARGEMENT...';await loadHistory();document.getElementById('loaderTxt').textContent='ANALYSE...';await run();}
-  catch(e){showErr(e.message||'Erreur au démarrage.');console.error(e);}
-  document.getElementById('loader').classList.add('gone');startCd();
+  try{
+    document.getElementById('loaderTxt').textContent='CHARGEMENT...';
+    await loadHistory();
+    document.getElementById('loaderTxt').textContent='ANALYSE...';
+    await run();
+    // Lance l'analyse macro en parallèle
+    runMacro();
+  }catch(e){showErr(e.message||'Erreur au démarrage.');console.error(e);}
+  document.getElementById('loader').classList.add('gone');
+  startCd();
 }
+
 boot();
 </script>
+
 </body>
 </html>
